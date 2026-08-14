@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FRANCYS — DESIGN TOKENS
+   One accent. One void. Everything else is typography and space.
+   ============================================================ */
+
+@theme {
+  /* --- surface --------------------------------------------- */
+  --color-ink: #000000;
+  --color-ink-1: #070707;
+  --color-ink-2: #0d0d0d;
+
+  /* --- type ------------------------------------------------- */
+  --color-bone: #e9e7e2;
+  --color-ash: #8a8781;
+  /* Tertiary text carries real information (categories, years, notes), so it
+     is set at the AA contrast threshold on black rather than as low as it
+     could go aesthetically. */
+  --color-dust: #78746b;
+  --color-mute: #2b2a26;
+
+  /* --- the single accent ------------------------------------
+     Navy, lifted. A true marine blue sits at roughly 2:1 against
+     pure black, and this accent's whole job is to be the one thing
+     that catches the eye — including at 10px in the mono labels.
+     So the hue stays navy and the luminance is raised until it
+     clears AA (5.1:1 on black). --color-navy below is the real
+     marine tone, kept for solid fills where light type sits on top
+     and the depth can actually be seen. */
+  --color-signal: #4a78e8;
+  --color-signal-soft: #86a6f2;
+  --color-navy: #14294f;
+
+  /* --- glitch artifact (creative section only) --------------
+     The offset pair. Blue against cyan keeps the chromatic split
+     legible while staying inside the cool palette. */
+  --color-bleed: #3fd7e6;
+
+  /* --- hairlines -------------------------------------------- */
+  --color-line: rgba(233, 231, 226, 0.09);
+  --color-line-strong: rgba(233, 231, 226, 0.18);
+
+  /* --- type scale ------------------------------------------- */
+  --text-mega: clamp(3.25rem, 19.5vw, 19rem);
+  --text-mega--line-height: 0.82;
+  --text-mega--letter-spacing: -0.05em;
+
+  --text-display: clamp(2.4rem, 8vw, 6.5rem);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.042em;
+
+  --text-title: clamp(1.9rem, 4.6vw, 3.6rem);
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.035em;
+
+  --text-lead: clamp(1.05rem, 1.55vw, 1.4rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.011em;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.2em;
+
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.1;
+  --text-micro--letter-spacing: 0.16em;
+
+  /* --- rhythm ----------------------------------------------- */
+  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+  --spacing-section: clamp(5rem, 12vh, 9rem);
+  --spacing-frame: clamp(0.5rem, 0.9vw, 0.875rem);
+
+  /* --- motion ----------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ============================================================
+   BASE
+   Kept inside @layer base so every Tailwind utility can still
+   override it — unlayered rules would outrank the whole
+   utilities layer.
+   ============================================================ */
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    scroll-behavior: smooth;
+    /* the fixed nav bar owns the top edge; anchors must clear it */
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* The one place the deep marine tone appears as a solid field. */
+  ::selection {
+    background-color: var(--color-navy);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Applied by <Cursor> only on fine pointers with motion allowed.
+     A 1px crosshair replaces the system cursor, so precision is kept. */
+  html.cursor-custom,
+  html.cursor-custom *:not(input):not(textarea) {
+    cursor: none;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+/* Uppercase monospace technical label — the connective tissue
+   of the whole interface. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+@utility label-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Full-bleed hairline that respects the page gutter. */
+@utility rule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--color-line);
+}
+
+/* The single horizontal rhythm of the document. Every section uses it, so
+   the left edge of the type never drifts between sections. */
+@utility wrap {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 96rem;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Vertical rhythm for a full section band. */
+@utility band {
+  padding-block: var(--spacing-section);
+}
+
+/* Text that wipes in from behind a mask. Paired with .is-in. */
+@utility mask-line {
+  display: block;
+  overflow: hidden;
+  clip-path: inset(-0.25em -0.1em -0.15em);
+}
+
+/* Underline that draws from the left on hover. */
+@utility link-draw {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.12em;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ============================================================
+   TEXTURE — grain + scanlines
+   Composited layers only: no per-frame repaint.
+   ============================================================ */
+
+.texture {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.texture__grain {
+  position: absolute;
+  inset: -100%;
+  width: 300%;
+  height: 300%;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  will-change: transform;
+  animation: grain-drift 0.7s steps(1) infinite;
+}
+
+/* Barely there on purpose. Strong scanlines read as a broken display and
+   they fight the typography, which is the actual design. */
+.texture__scan {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.07) 3px
+  );
+}
+
+/* Vignette keeps the eye centred on black. */
+.texture__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    transparent 42%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+@keyframes grain-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0);
+  }
+  75% {
+    transform: translate3d(-2%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(3%, 1%, 0);
+  }
+}
+
+/* ============================================================
+   REVEAL — one primitive, driven by an IntersectionObserver
+   ============================================================ */
+
+@layer components {
+  /* Scoped to `html.js`, which an inline script sets before the document
+     body parses. If scripting is off, blocked, or throws, the hidden state
+     is never applied at all and every word is readable. Content must not
+     depend on an observer to exist. */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 1.1rem), 0);
+    transition:
+      opacity 0.9s var(--ease-out-expo),
+      transform 0.9s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  html.js [data-reveal="in"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  /* Above-the-fold entrances run on CSS alone — the first screen must never
+     wait for an observer, or a slow main thread paints a blank hero. */
+  .enter {
+    animation: enter-rise 1.05s var(--ease-out-expo) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  /* Marquee: one track, duplicated content, translated by half. */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+
+  .marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0;
+    min-width: 100%;
+    animation: marquee-slide var(--marquee-duration, 42s) linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--enter-y, 0.85em), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* ============================================================
+   CREATIVE SECTION — the one tonal shift in the system.
+   Same universe, different air pressure.
+   ============================================================ */
+
+.chromatic {
+  position: relative;
+  isolation: isolate;
+}
+
+.chromatic::before,
+.chromatic::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chromatic::before {
+  color: var(--color-signal);
+  transform: translate3d(-0.045em, 0.012em, 0);
+  mix-blend-mode: screen;
+  z-index: -1;
+}
+
+.chromatic::after {
+  color: var(--color-bleed);
+  transform: translate3d(0.045em, -0.012em, 0);
+  mix-blend-mode: screen;
+  z-index: -2;
+}
+
+/* ============================================================
+   REDUCED MOTION — honour it completely, not partially.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .texture__grain,
+  .marquee__track {
+    animation: none;
+  }
+
+  .marquee {
+    overflow-x: auto;
+  }
+}
+
+/* No custom cursor on touch — and no scanlines on small screens
+   where they read as a rendering bug rather than a texture. */
+@media (max-width: 767px) {
+  .texture__scan {
+    display: none;
+  }
+}
