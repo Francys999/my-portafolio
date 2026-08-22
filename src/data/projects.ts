@@ -1,99 +1,116 @@
 /* ============================================================================
- * PROJECTS
+ * PROYECTOS
  *
- * ⚠ NOTHING HERE IS A REAL PROJECT.
- *   The two entries below are TEMPLATES so the case-study layout renders and
- *   you can see the shape of a filled-in project. Replace or delete them.
- *   The reserved slots underneath are the designed empty state.
+ * ⚠ AQUÍ NO HAY NINGÚN PROYECTO REAL.
+ *   Las dos entradas son PLANTILLAS para que veas el diseño del caso de
+ *   estudio. Reemplázalas o bórralas.
  *
- * To add a real project: copy a template, set `template: false`, give it a
- * unique `slug`, and it appears in the index and gets its own page at
- * /work/<slug> automatically. Remove one `reservedSlots` entry to keep the
- * grid balanced.
+ * Para añadir uno real: copia una plantilla, pon `template: false`, dale un
+ * `slug` único y aparecerá solo en el índice y en /es/work/<slug>.
  * ========================================================================== */
 
-export const categories = [
-  "Software",
-  "Web",
-  "AI",
-  "Experiment",
-  "Creative",
-  "Sport × Tech",
+import type { TechId } from "./tech-icons";
+
+/** Las claves se traducen en dict.work.categories. */
+export const categoryIds = [
+  "software",
+  "web",
+  "ai",
+  "experiment",
+  "creative",
+  "sport",
 ] as const;
 
-export type Category = (typeof categories)[number];
+export type CategoryId = (typeof categoryIds)[number];
+
+/** Un texto en los dos idiomas. */
+export type Localized = { es: string; en: string };
 
 export type Project = {
   slug: string;
-  title: string;
-  /** One line, shown in the index row. */
-  summary: string;
   year: string;
-  category: Category;
-  /** Marks an unreplaced template so the UI can flag it honestly. */
+  category: CategoryId;
+  /** Marca una plantilla sin reemplazar, para que la interfaz lo diga. */
   template: boolean;
-  /** Case-study body. Keep each one short and specific. */
-  problem: string;
-  approach: string;
-  role: string;
-  outcome: string;
-  stack: string[];
-  links: {
-    repo: string | null;
-    demo: string | null;
-  };
+  title: Localized;
+  summary: Localized;
+  problem: Localized;
+  approach: Localized;
+  role: Localized;
+  outcome: Localized;
+  /** Ids de src/data/tech-icons.ts — se pintan con el logo de la marca. */
+  stack: TechId[];
+  links: { repo: string | null; demo: string | null };
 };
 
 export const projects: Project[] = [
   {
-    slug: "template-software-project",
-    title: "Untitled Software Project",
-    summary:
-      "Template entry — replace with a real project in src/data/projects.ts",
+    slug: "plantilla-software",
     year: "20XX",
-    category: "Software",
+    category: "software",
     template: true,
-    problem:
-      "Describe the actual problem in two or three sentences. What was broken, missing or annoying enough that you decided to build something? Be concrete — a specific problem is more convincing than an impressive one.",
-    approach:
-      "Explain how you attacked it. What you built first, what you threw away, where AI saved you time, and the one decision you'd defend in an interview. This is the part a recruiter actually reads.",
-    role: "What you personally did. If it was solo, say solo — that's a strength here, not a gap.",
-    outcome:
-      "What exists now, and what you learned. Avoid inventing metrics. 'It works and three people use it' beats a made-up number.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    title: {
+      es: "Proyecto sin título",
+      en: "Untitled Software Project",
+    },
+    summary: {
+      es: "Plantilla — reemplázala en src/data/projects.ts",
+      en: "Template — replace it in src/data/projects.ts",
+    },
+    problem: {
+      es: "Describe el problema real en dos o tres frases. ¿Qué estaba roto, faltaba o molestaba lo suficiente como para ponerte a construir? Un problema concreto convence más que uno impresionante.",
+      en: "Describe the real problem in two or three sentences. What was broken, missing or annoying enough that you started building? A specific problem convinces more than an impressive one.",
+    },
+    approach: {
+      es: "Cuenta cómo lo atacaste: qué construiste primero, qué tiraste, dónde te ahorró tiempo la IA y la decisión que defenderías en una entrevista.",
+      en: "Explain how you attacked it: what you built first, what you threw away, where AI saved you time, and the one decision you'd defend in an interview.",
+    },
+    role: {
+      es: "Qué hiciste tú. Si fue en solitario, dilo: aquí es una fortaleza.",
+      en: "What you personally did. If it was solo, say so — here that's a strength.",
+    },
+    outcome: {
+      es: "Qué existe ahora y qué aprendiste. Sin inventar métricas.",
+      en: "What exists now and what you learned. Without inventing metrics.",
+    },
+    stack: ["nextjs", "typescript", "tailwind"],
     links: { repo: null, demo: null },
   },
   {
-    slug: "template-ai-experiment",
-    title: "Untitled AI Experiment",
-    summary:
-      "Template entry — replace with a real project in src/data/projects.ts",
+    slug: "plantilla-ia",
     year: "20XX",
-    category: "AI",
+    category: "ai",
     template: true,
-    problem:
-      "Describe the question you were curious about. Experiments don't need to have shipped — they need to have taught you something.",
-    approach:
-      "What you tried, what the model was actually doing, and where it broke. Show the thinking, not just the result.",
-    role: "Solo experiment.",
-    outcome: "What you took away from it and where it might go next.",
-    stack: ["Python", "Next.js", "TypeScript"],
+    title: {
+      es: "Experimento sin título",
+      en: "Untitled AI Experiment",
+    },
+    summary: {
+      es: "Plantilla — reemplázala en src/data/projects.ts",
+      en: "Template — replace it in src/data/projects.ts",
+    },
+    problem: {
+      es: "La pregunta que te dio curiosidad. Un experimento no tiene que haberse publicado: tiene que haberte enseñado algo.",
+      en: "The question you were curious about. An experiment doesn't need to have shipped — it needs to have taught you something.",
+    },
+    approach: {
+      es: "Qué probaste, qué hacía el modelo en realidad y dónde se rompió.",
+      en: "What you tried, what the model was actually doing, and where it broke.",
+    },
+    role: {
+      es: "Experimento en solitario.",
+      en: "Solo experiment.",
+    },
+    outcome: {
+      es: "Qué te llevaste y hacia dónde podría seguir.",
+      en: "What you took away and where it could go next.",
+    },
+    stack: ["python", "nextjs", "claude"],
     links: { repo: null, demo: null },
   },
 ];
 
-/**
- * The designed empty state. Six categories waiting to be filled — read as a
- * roadmap rather than a gap. Delete entries as real projects replace them.
- */
-export const reservedSlots: { category: Category; note: string }[] = [
-  { category: "Web", note: "Interfaces that don't look like everyone else's" },
-  { category: "Sport × Tech", note: "Training data, turned into something useful" },
-  { category: "Experiment", note: "Things built purely to find out" },
-  { category: "Creative", note: "Where the code and the music overlap" },
-];
-
-/** Only entries that aren't templates count as real work. */
+/** Solo cuentan como trabajo real las entradas que no son plantilla. */
 export const realProjects = projects.filter((p) => !p.template);
 
 export function getProject(slug: string): Project | undefined {

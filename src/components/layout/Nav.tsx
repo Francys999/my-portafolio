@@ -1,25 +1,36 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { navigation, site } from "@/data/site";
-import type { SectionId } from "@/data/site";
+import { sections, site, type SectionId } from "@/data/site";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
+import { LocaleSwitch } from "@/components/ui/LocaleSwitch";
 
-const MENU_ITEMS = navigation.filter((item) => item.id !== "index");
-
-export function Nav() {
-  const [active, setActive] = useState<SectionId>("index");
+/**
+ * Takes only `dict.nav`, not the whole dictionary: everything handed to a
+ * Client Component is serialised into the page payload, so the nav should
+ * not be shipping the case-study copy along with it.
+ */
+export function Nav({
+  locale,
+  nav,
+}: {
+  locale: Locale;
+  nav: Dictionary["nav"];
+}) {
+  const [active, setActive] = useState<SectionId | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   /* --- which section owns the middle of the screen ---------------------- */
   useEffect(() => {
-    const sections = navigation
-      .map((item) => document.getElementById(item.id))
+    const nodes = sections
+      .map((section) => document.getElementById(section.id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if (sections.length === 0) return;
+    if (nodes.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -30,11 +41,10 @@ export function Nav() {
       { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
     );
 
-    sections.forEach((section) => observer.observe(section));
+    nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
 
-  /* --- the bar earns a background only once content is behind it -------- */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -42,7 +52,6 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* --- overlay: lock the page, and let Escape out ----------------------- */
   useEffect(() => {
     if (!open) return;
 
@@ -61,24 +70,21 @@ export function Nav() {
   }, [open]);
 
   const close = useCallback(() => setOpen(false), []);
+  const home = `/${locale}`;
 
   return (
     <div className="fixed inset-x-0 top-0 z-40">
       <header
-        /* Fully opaque once scrolled: a translucent bar let section
-           headings smear through it, and a blur costs a fullscreen filter
-           on every scroll frame for the privilege. */
         className={`transition-colors duration-500 ${
           scrolled ? "bg-ink" : "bg-transparent"
         }`}
       >
-        <div className="wrap flex h-[4.5rem] items-center justify-between">
-          {/* Wordmark — also the way home. */}
+        <div className="wrap flex h-16 items-center justify-between sm:h-[4.5rem]">
           <Link
-            href="/#index"
+            href={home}
             onClick={close}
             className="group flex items-center gap-2.5"
-            aria-label={`${site.name} — back to top`}
+            aria-label={`${site.name} — ${nav.home}`}
           >
             <span className="relative flex h-1.5 w-1.5 shrink-0">
               <span className="absolute inset-0 animate-ping bg-signal opacity-60 [animation-duration:2.4s]" />
@@ -89,59 +95,59 @@ export function Nav() {
             </span>
           </Link>
 
-          {/* Desktop index */}
-          <nav aria-label="Sections" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
-              {MENU_ITEMS.map((item) => {
-                const isActive = active === item.id;
-                return (
-                  <li key={item.id}>
-                    <Link
-                      href={`/#${item.id}`}
-                      aria-current={isActive ? "true" : undefined}
-                      className={`label group flex items-baseline gap-1.5 transition-colors duration-300 ${
-                        isActive
-                          ? "text-bone"
-                          : "text-ash hover:text-bone"
-                      }`}
-                    >
-                      <span
-                        className={`label-micro transition-colors duration-300 ${
-                          isActive ? "text-signal" : "text-dust"
+          <div className="hidden items-center gap-8 lg:flex">
+            <nav aria-label={nav.home}>
+              <ul className="flex items-center gap-7">
+                {sections.map((section) => {
+                  const isActive = active === section.id;
+                  return (
+                    <li key={section.id}>
+                      <Link
+                        href={`${home}#${section.id}`}
+                        aria-current={isActive ? "true" : undefined}
+                        className={`label transition-colors duration-300 ${
+                          isActive ? "text-bone" : "text-ash hover:text-bone"
                         }`}
                       >
-                        {item.index}
-                      </span>
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                        {nav[section.key]}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-          {/* Mobile trigger */}
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="mobile-index"
-            className="label flex items-center gap-2 text-bone lg:hidden"
-          >
-            <span className="grid h-3 w-4 place-items-center">
-              <span
-                className={`col-start-1 row-start-1 h-px w-4 bg-current transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  open ? "rotate-45" : "-translate-y-[3px]"
-                }`}
-              />
-              <span
-                className={`col-start-1 row-start-1 h-px w-4 bg-current transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  open ? "-rotate-45" : "translate-y-[3px]"
-                }`}
-              />
-            </span>
-            {open ? "Close" : "Index"}
-          </button>
+            <span aria-hidden="true" className="h-3 w-px bg-line-strong" />
+
+            <LocaleSwitch locale={locale} label={nav.language} />
+          </div>
+
+          {/* Mobile */}
+          <div className="flex items-center gap-5 lg:hidden">
+            <LocaleSwitch locale={locale} label={nav.language} />
+
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              className="label flex items-center gap-2 text-bone"
+            >
+              <span className="grid h-3 w-4 place-items-center">
+                <span
+                  className={`col-start-1 row-start-1 h-px w-4 bg-current transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    open ? "rotate-45" : "-translate-y-[3px]"
+                  }`}
+                />
+                <span
+                  className={`col-start-1 row-start-1 h-px w-4 bg-current transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    open ? "-rotate-45" : "translate-y-[3px]"
+                  }`}
+                />
+              </span>
+              {open ? nav.close : nav.open}
+            </button>
+          </div>
         </div>
 
         <div
@@ -151,54 +157,40 @@ export function Nav() {
         />
       </header>
 
-      {/* --- Mobile overlay ------------------------------------------------ */}
       <AnimatePresence>
         {open ? (
           <motion.div
-            id="mobile-index"
+            id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 top-[4.5rem] bg-ink lg:hidden"
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 top-16 bg-ink lg:hidden"
           >
-            <nav aria-label="Sections" className="wrap flex h-full flex-col pt-10">
+            <nav aria-label={nav.home} className="wrap pt-8">
               <ul>
-                {MENU_ITEMS.map((item, i) => (
+                {sections.map((section, i) => (
                   <motion.li
-                    key={item.id}
+                    key={section.id}
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.5,
+                      duration: 0.45,
                       delay: 0.04 * i,
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     className="border-b border-line"
                   >
                     <Link
-                      href={`/#${item.id}`}
+                      href={`${home}#${section.id}`}
                       onClick={close}
-                      className="flex items-baseline gap-4 py-4"
+                      className="block py-4 font-display text-3xl font-medium tracking-[-0.03em]"
                     >
-                      <span
-                        className={`label-micro ${
-                          active === item.id ? "text-signal" : "text-dust"
-                        }`}
-                      >
-                        {item.index}
-                      </span>
-                      <span className="font-display text-3xl font-medium tracking-[-0.03em]">
-                        {item.label}
-                      </span>
+                      {nav[section.key]}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-
-              <p className="label-micro mt-auto pb-10 text-dust">
-                {site.availability}
-              </p>
             </nav>
           </motion.div>
         ) : null}

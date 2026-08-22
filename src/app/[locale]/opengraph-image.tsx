@@ -1,19 +1,27 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
+import { getDictionary, isLocale, locales, defaultLocale } from "@/i18n";
 
-export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const alt = "Francys";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 /**
- * The share card. Same grammar as the site: black, one accent, a technical
- * label row, a name that fills the frame.
- *
- * Deliberately uses the renderer's built-in font rather than fetching
- * Archivo at build time — a share image is not worth a build that can fail
- * when the network does.
+ * Uses the renderer's built-in font rather than fetching Archivo at build
+ * time — a share image is not worth a build that fails when the network does.
  */
-export default function OpengraphImage() {
+export default async function OpengraphImage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const dict = getDictionary(isLocale(locale) ? locale : defaultLocale);
+
   return new ImageResponse(
     (
       <div
@@ -39,8 +47,8 @@ export default function OpengraphImage() {
             color: "#8a8781",
           }}
         >
-          <span style={{ color: "#4a78e8" }}>{site.statement}</span>
-          <span>{site.availability}</span>
+          <span style={{ color: "#4a78e8" }}>{dict.hero.statement}</span>
+          <span>{dict.hero.availability}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -64,7 +72,9 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ width: 120, height: 2, background: "#4a78e8" }} />
-            <div style={{ fontSize: 34, color: "#8a8781" }}>{site.role}</div>
+            <div style={{ fontSize: 34, color: "#8a8781" }}>
+              {dict.hero.roles[0]}
+            </div>
           </div>
         </div>
 
@@ -75,15 +85,12 @@ export default function OpengraphImage() {
             fontSize: 20,
             letterSpacing: 3,
             textTransform: "uppercase",
-            color: "#4a4844",
+            color: "#78746b",
           }}
         >
-          <span>Software</span>
-          <span>AI</span>
-          <span>Vibecoding</span>
-          <span>Creativity</span>
-          <span>Music</span>
-          <span>Sport</span>
+          {dict.threads.map((thread) => (
+            <span key={thread}>{thread}</span>
+          ))}
         </div>
       </div>
     ),

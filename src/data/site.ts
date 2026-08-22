@@ -1,132 +1,122 @@
 /* ============================================================================
- * SITE — identity, navigation and contact.
- *
- * ⚠ REPLACE BEFORE DEPLOY — every value marked `TODO` below is a placeholder.
- *   Nothing here invents a fact about Francys. Where information was not
- *   provided, the field is `null` and the interface renders an explicit
- *   "[ ADD LINK ]" state instead of a broken or fabricated one.
+ * SITE — datos que no cambian con el idioma.
+ * El texto traducible vive en src/i18n/dictionaries/.
  * ========================================================================== */
 
+import type { TechId } from "./tech-icons";
+
 export const site = {
-  /** Display name used for the wordmark. */
   name: "Francys",
 
-  /** TODO: add surname — used for SEO metadata and structured data. */
+  /** TODO: añadir apellido — se usa en los metadatos y en el schema. */
   legalName: "Francys",
 
-  /** Artist alias. Same person, different output. */
-  alias: "Francys Ninee",
-
-  /** The one line a recruiter reads first. */
-  role: "Software Developer & Creative Builder",
-
-  /** The idea the whole site is built around. */
-  statement: "I build things.",
-
-  /** Meta description — 155 chars or under. */
-  description:
-    "Francys — software developer and creative builder. Code, AI and vibecoding to turn ideas into real products. Music as Francys Ninee. Running and sports tech.",
-
-  /** TODO: replace with the real production domain before deploying. */
+  /** TODO: dominio real antes de desplegar. */
   url: "https://francys.dev",
-
-  /** What he's studying. Provided, not invented. */
-  study: "Software Design & Development",
-
-  /** Recruiter-facing signal. Stated goal, not a fabricated claim. */
-  availability: "Open to internships & junior roles",
 } as const;
 
 /* -------------------------------------------------------------------------- */
 
 export type SectionId =
-  | "index"
+  | "inicio"
   | "about"
   | "vibecoding"
   | "work"
-  | "sport"
-  | "creative"
-  | "stack"
+  | "tech"
+  | "music"
   | "contact";
 
-export type NavItem = {
-  id: SectionId;
-  /** Two-digit chapter number shown in the rail and the nav. */
-  index: string;
-  label: string;
-  /** Short form used on narrow viewports. */
-  short: string;
-};
-
-/**
- * The scroll narrative, in order. The site is one continuous document —
- * a person is not a set of tabs.
- */
-export const navigation: NavItem[] = [
-  { id: "index", index: "00", label: "Index", short: "Index" },
-  { id: "about", index: "01", label: "About", short: "About" },
-  { id: "vibecoding", index: "02", label: "Vibecoding", short: "Vibe" },
-  { id: "work", index: "03", label: "Work", short: "Work" },
-  { id: "sport", index: "04", label: "Sport × Tech", short: "Sport" },
-  { id: "creative", index: "05", label: "Creative", short: "Create" },
-  { id: "stack", index: "06", label: "Stack", short: "Stack" },
-  { id: "contact", index: "07", label: "Contact", short: "Contact" },
+/** Las seis secciones del navbar, en orden de lectura. */
+export const sections: { id: SectionId; key: NavKey }[] = [
+  { id: "about", key: "about" },
+  { id: "vibecoding", key: "vibecoding" },
+  { id: "work", key: "work" },
+  { id: "tech", key: "tech" },
+  { id: "music", key: "music" },
+  { id: "contact", key: "contact" },
 ];
+
+export type NavKey =
+  | "about"
+  | "vibecoding"
+  | "work"
+  | "tech"
+  | "music"
+  | "contact";
 
 /* -------------------------------------------------------------------------- */
 
-export type SocialLink = {
-  label: string;
-  /** Handle or address. `null` renders an explicit empty-field state. */
-  handle: string | null;
-  /** Full URL (or `mailto:`). `null` renders as non-interactive. */
+export type ContactKey = "email" | "phone" | "github" | "linkedin";
+
+export type ContactLink = {
+  key: ContactKey;
+  /** Lo que se muestra. `null` renderiza un estado vacío explícito. */
+  value: string | null;
   href: string | null;
-  /** Surfaced in the contact index as a one-word purpose. */
-  note: string;
 };
 
 /**
- * TODO: fill in every `handle` / `href` below.
- * They are intentionally `null` — the UI shows "[ ADD LINK ]" so an
- * unfinished field can never ship silently as a dead link.
+ * ⚠ GitHub y LinkedIn siguen vacíos — Francys no los ha dado todavía.
+ * Se renderizan como campo vacío, nunca como enlace muerto.
  */
-export const socials: SocialLink[] = [
+export const contactLinks: ContactLink[] = [
   {
-    label: "Email",
-    handle: null,
-    href: null,
-    note: "Fastest route",
+    key: "email",
+    value: "francis11444@gmail.com",
+    href: "mailto:francis11444@gmail.com",
   },
   {
-    label: "GitHub",
-    handle: null,
-    href: null,
-    note: "The code",
+    key: "phone",
+    value: "973 273 406",
+    // TODO: añadir prefijo internacional (+51 …) para que funcione desde fuera.
+    href: "tel:973273406",
+  },
+  { key: "github", value: null, href: null },
+  { key: "linkedin", value: null, href: null },
+];
+
+export type SocialKey = "instagram" | "tiktok" | "youtube" | "soundcloud";
+
+export type SocialLink = {
+  key: SocialKey;
+  handle: string;
+  href: string;
+  icon: TechId;
+};
+
+const HANDLE = "ifrancyspm";
+
+export const socialLinks: SocialLink[] = [
+  {
+    key: "instagram",
+    handle: `@${HANDLE}`,
+    href: `https://instagram.com/${HANDLE}`,
+    icon: "instagram",
   },
   {
-    label: "LinkedIn",
-    handle: null,
-    href: null,
-    note: "The professional side",
+    key: "tiktok",
+    handle: `@${HANDLE}`,
+    href: `https://www.tiktok.com/@${HANDLE}`,
+    icon: "tiktok",
   },
   {
-    label: "Instagram",
-    handle: null,
-    href: null,
-    note: "The visual side",
+    key: "youtube",
+    handle: `@${HANDLE}`,
+    href: `https://www.youtube.com/@${HANDLE}`,
+    icon: "youtube",
+  },
+  {
+    key: "soundcloud",
+    handle: `@${HANDLE}`,
+    href: `https://soundcloud.com/${HANDLE}`,
+    icon: "soundcloud",
   },
 ];
 
-/** Where the music lives. Same treatment: no invented links. */
-export const musicLinks: SocialLink[] = [
-  { label: "Spotify", handle: null, href: null, note: "Listen" },
-  { label: "YouTube", handle: null, href: null, note: "Watch" },
-  { label: "SoundCloud", handle: null, href: null, note: "Demos" },
-];
+/** Los que tienen sentido en la sección de música. */
+export const musicSocials = socialLinks.filter(
+  (link) => link.key === "youtube" || link.key === "soundcloud",
+);
 
-/** Small human signals, used sparingly across the page. */
-export const microcopy = {
-  status: "Currently building",
-  footer: "Made with code, curiosity and too many open tabs.",
-  ongoing: "Still figuring it out. Still building.",
-} as const;
+/** Nombres provisto por Francys, no inferidos. */
+export const influences = ["Juice WRLD", "Lil Peep", "Duki", "Asan", "Zell"];
