@@ -76,6 +76,76 @@ export const projects: Project[] = [
       demo: "https://martinez-enterprise.vercel.app/",
     },
   },
+  {
+    slug: "lifefit",
+    year: "2026",
+    category: "software",
+    template: false,
+    title: {
+      es: "Lifefit",
+      en: "Lifefit",
+    },
+    summary: {
+      es: "Tesis: plataforma SaaS multi-gimnasio que centraliza membresías, rutinas, nutrición, retos y gamificación.",
+      en: "Thesis project: multi-tenant gym SaaS platform centralizing memberships, workouts, nutrition, challenges and gamification.",
+    },
+    problem: {
+      es: "Muchos gimnasios gestionan suscripciones, rutinas de entrenamiento y seguimiento nutricional en hojas de cálculo, chats y herramientas separadas. Para el dueño se pierde visibilidad financiera y para el atleta y el nutricionista el seguimiento se fragmenta.",
+      en: "Many gyms manage subscriptions, workout routines and nutrition follow-ups across spreadsheets, chats and disconnected tools. Owners lose financial visibility while athletes and nutritionists deal with fragmented tracking.",
+    },
+    approach: {
+      es: "Una arquitectura desacoplada con API REST en Django, Django REST Framework y PostgreSQL, y frontend en Next.js con TypeScript y Tailwind CSS. El sistema separa módulos de cuentas, gimnasios, suscripciones, rutinas, nutrición, retos y gamificación, con portales dinámicos por gimnasio ([gymId]), autenticación con JWT y Google OAuth, panel SaaS de administración y vistas enfocadas en la tarea para nutricionistas, coaches y atletas.",
+      en: "A decoupled architecture with a Django, Django REST Framework and PostgreSQL REST API paired with a Next.js, TypeScript and Tailwind CSS frontend. The platform separates modules for accounts, gyms, subscriptions, workouts, nutrition, challenges and gamification, featuring dynamic per-gym portals ([gymId]), JWT and Google OAuth authentication, a SaaS admin panel, and task-first workspaces for nutritionists, coaches and athletes.",
+    },
+    role: {
+      es: "Proyecto de tesis en Diseño y Desarrollo de Software: modelado de base de datos, arquitectura modular del backend en Django, vistas en Next.js y flujo completo de roles y sesiones.",
+      en: "Software Design and Development thesis project: database modeling, modular Django backend architecture, Next.js views, and end-to-end role and session flows.",
+    },
+    outcome: {
+      es: "Una plataforma SaaS funcional y desplegada que integra operación del gimnasio, seguimiento deportivo y consultas nutricionales en un solo sistema. Fue el proyecto donde más aprendí sobre arquitectura multi-tenant, control de roles y coherencia entre backend y frontend.",
+      en: "A working, deployed SaaS platform bringing gym operations, training tracking and nutrition consultations into one system. It was the project that taught me the most about multi-tenant architecture, role-based access and keeping backend and frontend aligned.",
+    },
+    stack: ["nextjs", "react", "typescript", "tailwind", "python", "django"],
+    links: {
+      repo: "https://github.com/Francys999/Lifefit",
+      demo: "https://lifefit-delta.vercel.app/",
+    },
+  },
+  {
+    slug: "asociacion-sol-radiantes",
+    year: "2026",
+    category: "web",
+    template: false,
+    title: {
+      es: "El Sol Radiante de Chorrillos",
+      en: "El Sol Radiante de Chorrillos",
+    },
+    summary: {
+      es: "Landing page institucional para la asociación de productores, comerciantes y emprendedores de Chorrillos.",
+      en: "Institutional landing page for the association of producers, merchants and entrepreneurs of Chorrillos.",
+    },
+    problem: {
+      es: "La asociación necesitaba una presencia digital formal y clara para presentar su misión, actividades de formalización, campañas comerciales y próximos eventos, además de canalizar consultas de socios y aliados sin perderlas entre mensajes sueltos.",
+      en: "The association needed a formal, clear digital presence to communicate its mission, formalization work, commercial campaigns and upcoming events, while routing inquiries from members and allies without losing them in scattered chats.",
+    },
+    approach: {
+      es: "Una landing page en Next.js, React y Tailwind CSS con todo el contenido centralizado en un archivo de datos (siteData.js) para facilitar futuras actualizaciones sin tocar los componentes. Incluye hero con video, secciones de identidad, beneficios, próximos eventos, testimonios, galería, mapa interactivo y accesos directos a WhatsApp con mensajes prellenados según el tipo de consulta.",
+      en: "A landing page built with Next.js, React and Tailwind CSS with all institutional content centralized in a single data file (siteData.js) so future updates do not require editing components. It includes a video hero, identity and benefits sections, upcoming events, testimonials, gallery, an interactive map, and direct WhatsApp links with pre-filled messages by inquiry type.",
+    },
+    role: {
+      es: "Diseño, estructuración de contenidos, desarrollo completo de componentes en Next.js y Tailwind CSS, integración de contacto por WhatsApp y despliegue en Vercel.",
+      en: "Design, content structuring, full component development in Next.js and Tailwind CSS, WhatsApp contact integration, and deployment on Vercel.",
+    },
+    outcome: {
+      es: "Un sitio institucional publicado y adaptable a móvil que respalda la imagen formal de la asociación y dirige de inmediato a nuevos socios, consultas de campañas y posibles alianzas hacia WhatsApp.",
+      en: "A live, mobile-friendly institutional site that backs the association's formal presence and routes prospective members, campaign inquiries and institutional allies directly to WhatsApp.",
+    },
+    stack: ["nextjs", "react", "javascript", "tailwind"],
+    links: {
+      repo: "https://github.com/Francys999/asociacion-sol-radiantes",
+      demo: "https://asociacion-sol-radiantes.vercel.app",
+    },
+  },
 ];
 
 /** Solo cuentan como trabajo real las entradas que no son plantilla. */
