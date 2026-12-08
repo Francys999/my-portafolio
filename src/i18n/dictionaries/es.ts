@@ -12,7 +12,7 @@ export const es = {
   meta: {
     title: "Francys — Desarrollador de Software",
     description:
-      "Francys — egresado de Ingeniería de Software, desarrollador y creative builder. Código, IA y vibecoding para convertir ideas en productos reales.",
+      "Francys — egresado de la carrera de Diseño y Desarrollo de Software, desarrollador y creative builder. Código, IA y vibecoding para convertir ideas en productos reales.",
   },
 
   nav: {
@@ -32,8 +32,8 @@ export const es = {
     statement: "Construyo cosas.",
     roles: ["Desarrollador de Software", "Creative Builder", "Vibecoder"],
     roleNote: "la diferencia",
-    study: "Egresado · Ingeniería de Software",
-    lead: "Egresado de Ingeniería de Software. Uso código e IA para convertir ideas en productos que funcionan.",
+    study: "Egresado · Diseño y Desarrollo de Software",
+    lead: "Egresado de la carrera de Diseño y Desarrollo de Software. Uso código e IA para convertir ideas en productos que funcionan.",
     availability: "Disponible para puestos junior y proyectos",
     scroll: "Desplázate",
     status: "Construyendo ahora",
@@ -46,12 +46,12 @@ export const es = {
     title: "Sobre mí",
     subtitle: "Aprendo construyendo.",
     paragraphs: [
-      "Soy egresado de Ingeniería de Software, y casi todo lo que sé de verdad lo aprendí construyendo algo que todavía no funcionaba.",
+      "Soy egresado de la carrera de Diseño y Desarrollo de Software, y casi todo lo que sé de verdad lo aprendí construyendo algo que todavía no funcionaba.",
       "Me muevo en desarrollo web de principio a fin: interfaces con React y Next.js por delante, APIs y base de datos por detrás. Cuando el problema va de datos o automatización, Python.",
       "Uso la IA como multiplicador, no como atajo. Me lleva antes a la parte difícil; no me la ahorra.",
     ],
     facts: [
-      { key: "Formación", value: "Egresado en Ingeniería de Software" },
+      { key: "Formación", value: "Egresado de la carrera de Diseño y Desarrollo de Software" },
       { key: "Enfoque", value: "Frontend y backend web" },
       { key: "Método", value: "Construir → romper → entender → repetir" },
     ],

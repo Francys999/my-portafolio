@@ -12,7 +12,7 @@ export const en: Dictionary = {
   meta: {
     title: "Francys — Software Developer",
     description:
-      "Francys — Software Engineering graduate, developer and creative builder. Code, AI and vibecoding to turn ideas into real products.",
+      "Francys — Software Design and Development graduate, developer and creative builder. Code, AI and vibecoding to turn ideas into real products.",
   },
 
   nav: {
@@ -32,8 +32,8 @@ export const en: Dictionary = {
     statement: "I build things.",
     roles: ["Software Developer", "Creative Builder", "Vibecoder"],
     roleNote: "the difference",
-    study: "Graduate · Software Engineering",
-    lead: "Software Engineering graduate. I use code and AI to turn ideas into products that actually run.",
+    study: "Graduate · Software Design and Development",
+    lead: "Software Design and Development graduate. I use code and AI to turn ideas into products that actually run.",
     availability: "Open to junior roles & projects",
     scroll: "Scroll",
     status: "Currently building",
@@ -45,12 +45,12 @@ export const en: Dictionary = {
     title: "About",
     subtitle: "I learn by building.",
     paragraphs: [
-      "I'm a Software Engineering graduate, and almost everything I actually know came from building something that didn't work yet.",
+      "I'm a Software Design and Development graduate, and almost everything I actually know came from building something that didn't work yet.",
       "I work across web development end to end: React and Next.js on the front, APIs and a database behind them. When the problem is data or automation, Python.",
       "I use AI as a multiplier, not a shortcut. It gets me to the hard part sooner; it doesn't get me out of it.",
     ],
     facts: [
-      { key: "Education", value: "Software Engineering graduate" },
+      { key: "Education", value: "Software Design and Development graduate" },
       { key: "Focus", value: "Web frontend and backend" },
       { key: "Method", value: "Build → break → understand → repeat" },
     ],
