@@ -10,7 +10,7 @@ type SectionProps = {
   subtitle?: string;
   /** Small right-aligned annotation on the rule. */
   meta?: string;
-  /** Splits the title into colour fringes. Used once, in Music. */
+  /** Splits the title into colour fringes. Currently unused; kept for reuse. */
   chromatic?: boolean;
   children: ReactNode;
   className?: string;

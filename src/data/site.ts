@@ -3,13 +3,11 @@
  * El texto traducible vive en src/i18n/dictionaries/.
  * ========================================================================== */
 
-import type { TechId } from "./tech-icons";
-
 export const site = {
   name: "Francys",
 
-  /** TODO: añadir apellido — se usa en los metadatos y en el schema. */
-  legalName: "Francys",
+  /** Se usa en los metadatos y en el schema. */
+  legalName: "Francis Pomasoncco Martinez",
 
   /** TODO: dominio real antes de desplegar. */
   url: "https://francys.dev",
@@ -23,42 +21,35 @@ export type SectionId =
   | "vibecoding"
   | "work"
   | "tech"
-  | "music"
   | "contact";
 
-/** Las seis secciones del navbar, en orden de lectura. */
+/** Las secciones del navbar, en orden de lectura. */
 export const sections: { id: SectionId; key: NavKey }[] = [
   { id: "about", key: "about" },
   { id: "vibecoding", key: "vibecoding" },
   { id: "work", key: "work" },
   { id: "tech", key: "tech" },
-  { id: "music", key: "music" },
   { id: "contact", key: "contact" },
 ];
 
-export type NavKey =
-  | "about"
-  | "vibecoding"
-  | "work"
-  | "tech"
-  | "music"
-  | "contact";
+export type NavKey = "about" | "vibecoding" | "work" | "tech" | "contact";
 
 /* -------------------------------------------------------------------------- */
 
-export type ContactKey = "email" | "phone" | "github" | "linkedin";
+export type ContactKey = "email" | "whatsapp" | "github" | "linkedin";
 
 export type ContactLink = {
   key: ContactKey;
   /** Lo que se muestra. `null` renderiza un estado vacío explícito. */
   value: string | null;
   href: string | null;
+  /** Abre en una pestaña nueva (enlaces a otros sitios). */
+  external?: boolean;
 };
 
-/**
- * ⚠ GitHub y LinkedIn siguen vacíos — Francys no los ha dado todavía.
- * Se renderizan como campo vacío, nunca como enlace muerto.
- */
+/** Número en formato internacional, sin espacios ni «+», para wa.me. */
+const WHATSAPP = "51973273406";
+
 export const contactLinks: ContactLink[] = [
   {
     key: "email",
@@ -66,57 +57,27 @@ export const contactLinks: ContactLink[] = [
     href: "mailto:francis11444@gmail.com",
   },
   {
-    key: "phone",
-    value: "973 273 406",
-    // TODO: añadir prefijo internacional (+51 …) para que funcione desde fuera.
-    href: "tel:973273406",
-  },
-  { key: "github", value: null, href: null },
-  { key: "linkedin", value: null, href: null },
-];
-
-export type SocialKey = "instagram" | "tiktok" | "youtube" | "soundcloud";
-
-export type SocialLink = {
-  key: SocialKey;
-  handle: string;
-  href: string;
-  icon: TechId;
-};
-
-const HANDLE = "ifrancyspm";
-
-export const socialLinks: SocialLink[] = [
-  {
-    key: "instagram",
-    handle: `@${HANDLE}`,
-    href: `https://instagram.com/${HANDLE}`,
-    icon: "instagram",
+    // Solo mensajes: el enlace abre un chat de WhatsApp, no una llamada.
+    key: "whatsapp",
+    value: "+51 973 273 406",
+    href: `https://wa.me/${WHATSAPP}`,
+    external: true,
   },
   {
-    key: "tiktok",
-    handle: `@${HANDLE}`,
-    href: `https://www.tiktok.com/@${HANDLE}`,
-    icon: "tiktok",
+    key: "github",
+    value: "github.com/Francys999",
+    href: "https://github.com/Francys999",
+    external: true,
   },
   {
-    key: "youtube",
-    handle: `@${HANDLE}`,
-    href: `https://www.youtube.com/@${HANDLE}`,
-    icon: "youtube",
-  },
-  {
-    key: "soundcloud",
-    handle: `@${HANDLE}`,
-    href: `https://soundcloud.com/${HANDLE}`,
-    icon: "soundcloud",
+    key: "linkedin",
+    value: "in/francis-pomasoncco-martinez",
+    href: "https://www.linkedin.com/in/francis-pomasoncco-martinez-365b92213/",
+    external: true,
   },
 ];
 
-/** Los que tienen sentido en la sección de música. */
-export const musicSocials = socialLinks.filter(
-  (link) => link.key === "youtube" || link.key === "soundcloud",
-);
-
-/** Nombres provisto por Francys, no inferidos. */
-export const influences = ["Juice WRLD", "Lil Peep", "Duki", "Asan", "Zell"];
+/** Perfiles públicos, para el schema de la persona (sameAs). */
+export const profileUrls = contactLinks
+  .filter((link) => link.key === "github" || link.key === "linkedin")
+  .map((link) => link.href as string);

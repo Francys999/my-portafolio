@@ -5,12 +5,11 @@ import { About } from "@/components/sections/About";
 import { Vibecoding } from "@/components/sections/Vibecoding";
 import { Work } from "@/components/sections/Work";
 import { Tech } from "@/components/sections/Tech";
-import { Music } from "@/components/sections/Music";
 import { Contact } from "@/components/sections/Contact";
 
 /**
- * Six sections, in the order someone actually needs them: who, how, what,
- * with what, the other half, and how to reach him.
+ * Five sections, in the order someone actually needs them: who, how, what,
+ * with what, and how to reach him.
  */
 export default async function Home({
   params,
@@ -29,7 +28,6 @@ export default async function Home({
       <Vibecoding dict={dict} />
       <Work dict={dict} locale={locale} />
       <Tech dict={dict} />
-      <Music dict={dict} />
       <Contact dict={dict} />
     </>
   );

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { archivo, jetbrains } from "@/lib/fonts";
-import { site } from "@/data/site";
+import { profileUrls, site } from "@/data/site";
 import {
   getDictionary,
   isLocale,
@@ -94,6 +94,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     jobTitle: dict.hero.roles[0],
     description: dict.meta.description,
     email: "francis11444@gmail.com",
+    sameAs: profileUrls,
     knowsLanguage: ["es", "en"],
   };
 

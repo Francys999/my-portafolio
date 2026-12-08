@@ -1,14 +1,13 @@
-import { contactLinks, socialLinks } from "@/data/site";
+import { contactLinks } from "@/data/site";
 import type { Dictionary } from "@/i18n";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { TechIcon } from "@/components/ui/TechIcon";
 
 export function Contact({ dict }: { dict: Dictionary }) {
   const c = dict.contact;
 
   return (
-    <Section id="contact" index="06" title={c.title} subtitle={c.subtitle}>
+    <Section id="contact" index="05" title={c.title} subtitle={c.subtitle}>
       <Reveal as="p" className="text-display font-semibold">
         <span className="block text-ash">{c.headlineTop}</span>
         <span className="block text-bone">
@@ -65,7 +64,13 @@ export function Contact({ dict }: { dict: Dictionary }) {
 
               return filled ? (
                 <li key={link.key}>
-                  <a href={link.href as string} className={row}>
+                  <a
+                    href={link.href as string}
+                    className={row}
+                    {...(link.external
+                      ? { target: "_blank", rel: "noreferrer noopener" }
+                      : {})}
+                  >
                     {inner}
                   </a>
                 </li>
@@ -80,32 +85,6 @@ export function Contact({ dict }: { dict: Dictionary }) {
               );
             })}
           </ul>
-
-          {/* --- social, as marks rather than another list of rows --------- */}
-          <div className="mt-10">
-            <p className="label-micro mb-4 text-dust">{c.socialsLabel}</p>
-            <ul className="flex flex-wrap gap-2">
-              {socialLinks.map((social) => (
-                <li key={social.key}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="group flex items-center gap-2.5 border border-line px-3.5 py-2.5 transition-colors duration-300 hover:border-line-strong"
-                  >
-                    <TechIcon
-                      id={social.icon}
-                      size={18}
-                      className="shrink-0 transition-transform duration-300 group-hover:scale-110"
-                    />
-                    <span className="text-sm text-ash transition-colors duration-300 group-hover:text-bone">
-                      {c.labels[social.key]}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </Reveal>
       </div>
     </Section>

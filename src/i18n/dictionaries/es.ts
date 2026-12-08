@@ -12,7 +12,7 @@ export const es = {
   meta: {
     title: "Francys — Desarrollador de Software",
     description:
-      "Francys — desarrollador de software y creative builder. Código, IA y vibecoding para convertir ideas en productos reales. También música y deporte.",
+      "Francys — egresado de Ingeniería de Software, desarrollador y creative builder. Código, IA y vibecoding para convertir ideas en productos reales.",
   },
 
   nav: {
@@ -20,7 +20,6 @@ export const es = {
     vibecoding: "Vibecoding",
     work: "Proyectos",
     tech: "Tecnologías",
-    music: "Música",
     contact: "Contacto",
     open: "Menú",
     close: "Cerrar",
@@ -33,27 +32,28 @@ export const es = {
     statement: "Construyo cosas.",
     roles: ["Desarrollador de Software", "Creative Builder", "Vibecoder"],
     roleNote: "la diferencia",
-    study: "Diseño y Desarrollo de Software",
-    lead: "Estudio Diseño y Desarrollo de Software. Uso código e IA para convertir ideas en productos que funcionan.",
-    availability: "Disponible para prácticas y puestos junior",
+    study: "Egresado · Ingeniería de Software",
+    lead: "Egresado de Ingeniería de Software. Uso código e IA para convertir ideas en productos que funcionan.",
+    availability: "Disponible para puestos junior y proyectos",
     scroll: "Desplázate",
     status: "Construyendo ahora",
   },
 
   /** La lista que demuestra que todo es la misma persona. */
-  threads: ["Software", "IA", "Vibecoding", "Creatividad", "Música", "Deporte"],
+  threads: ["Software", "IA", "Vibecoding", "Creatividad", "Deporte"],
 
   about: {
     title: "Sobre mí",
     subtitle: "Aprendo construyendo.",
     paragraphs: [
-      "Estudio Diseño y Desarrollo de Software, y casi todo lo que sé lo aprendí construyendo algo que todavía no funcionaba.",
-      "Uso la IA como multiplicador, no como atajo: me deja llegar antes a la parte difícil. Fuera del código hago música y corro. Mismo instinto, distinto resultado.",
+      "Soy egresado de Ingeniería de Software, y casi todo lo que sé de verdad lo aprendí construyendo algo que todavía no funcionaba.",
+      "Me muevo en desarrollo web de principio a fin: interfaces con React y Next.js por delante, APIs y base de datos por detrás. Cuando el problema va de datos o automatización, Python.",
+      "Uso la IA como multiplicador, no como atajo. Me lleva antes a la parte difícil; no me la ahorra.",
     ],
     facts: [
-      { key: "Estudio", value: "Diseño y Desarrollo de Software" },
+      { key: "Formación", value: "Egresado en Ingeniería de Software" },
+      { key: "Enfoque", value: "Frontend y backend web" },
       { key: "Método", value: "Construir → romper → entender → repetir" },
-      { key: "También", value: "Música, running y tecnología deportiva" },
     ],
   },
 
@@ -105,7 +105,7 @@ export const es = {
     },
     /* Plantillas con {marcadores}: el diccionario tiene que ser dato puro
        para poder cruzar al cliente. Se rellenan con fill() en utils. */
-    counter: "{shipped} publicados · {open} huecos libres",
+    counter: "{shipped} en producción · {open} huecos libres",
     templateBadge: "Plantilla — reemplazar",
     reservedLabel: "Reservado",
     reservedCount: "{n} libres",
@@ -123,7 +123,7 @@ export const es = {
       { category: "web" as const, note: "Interfaces que no se parezcan a las de todos" },
       { category: "sport" as const, note: "Datos de entrenamiento convertidos en algo útil" },
       { category: "experiment" as const, note: "Cosas hechas solo por averiguarlo" },
-      { category: "creative" as const, note: "Donde el código y la música se cruzan" },
+      { category: "creative" as const, note: "Donde el código se encuentra con el diseño" },
     ],
     /** Deporte × Tecnología vive aquí: es hacia dónde va el trabajo, no una sección aparte. */
     sport: {
@@ -178,38 +178,7 @@ export const es = {
       "Flujos de trabajo con IA",
       "Experimentación",
     ],
-    creativeItems: [
-      "Música",
-      "Composición",
-      "Conceptos visuales",
-      "Creación de contenido",
-    ],
-  },
-
-  music: {
-    title: "Música",
-    subtitle: "La otra forma de crear.",
-    bridge: {
-      lead: "El software es cómo",
-      leadAccent: "construyo",
-      leadEnd: "cosas.",
-      tail: "La música es cómo las",
-      tailAccent: "digo",
-      tailEnd: ".",
-    },
-    paragraph:
-      "Escribo y produzco trap emocional y emo rap. Mismo proceso que un proyecto: una idea en bruto, una versión que claramente aún no es, y las iteraciones necesarias hasta que sí.",
-    genresLabel: "Qué hago",
-    genres: [
-      "Composición",
-      "Trap emocional",
-      "Emo rap",
-      "Producción",
-      "Identidad visual",
-      "Contenido",
-    ],
-    influencesLabel: "Influencias",
-    listenLabel: "Escuchar",
+    creativeItems: ["Conceptos visuales", "Creación de contenido"],
   },
 
   contact: {
@@ -217,22 +186,17 @@ export const es = {
     subtitle: "Hablemos.",
     headlineTop: "¿Tienes una idea?",
     headlineBottom: "Construyamos algo",
-    lead: "Prácticas, puestos junior, un proyecto que necesita construirse, o algo que quieras hacer existir.",
+    lead: "Puestos junior, un proyecto que necesita construirse, o algo que quieras hacer existir.",
     emptyLink: "[ añadir ]",
-    socialsLabel: "Redes",
     labels: {
       email: "Email",
-      phone: "Teléfono",
+      whatsapp: "WhatsApp",
       github: "GitHub",
       linkedin: "LinkedIn",
-      instagram: "Instagram",
-      tiktok: "TikTok",
-      youtube: "YouTube",
-      soundcloud: "SoundCloud",
     },
     notes: {
       email: "La vía más rápida",
-      phone: "Llamada directa",
+      whatsapp: "Solo mensajes, sin llamadas",
       github: "El código",
       linkedin: "Lo profesional",
     },

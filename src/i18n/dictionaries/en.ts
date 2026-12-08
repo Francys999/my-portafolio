@@ -12,7 +12,7 @@ export const en: Dictionary = {
   meta: {
     title: "Francys — Software Developer",
     description:
-      "Francys — software developer and creative builder. Code, AI and vibecoding to turn ideas into real products. Music and sport too.",
+      "Francys — Software Engineering graduate, developer and creative builder. Code, AI and vibecoding to turn ideas into real products.",
   },
 
   nav: {
@@ -20,7 +20,6 @@ export const en: Dictionary = {
     vibecoding: "Vibecoding",
     work: "Work",
     tech: "Tech",
-    music: "Music",
     contact: "Contact",
     open: "Menu",
     close: "Close",
@@ -33,26 +32,27 @@ export const en: Dictionary = {
     statement: "I build things.",
     roles: ["Software Developer", "Creative Builder", "Vibecoder"],
     roleNote: "the difference",
-    study: "Software Design & Development",
-    lead: "I study Software Design & Development. I use code and AI to turn ideas into products that actually run.",
-    availability: "Open to internships & junior roles",
+    study: "Graduate · Software Engineering",
+    lead: "Software Engineering graduate. I use code and AI to turn ideas into products that actually run.",
+    availability: "Open to junior roles & projects",
     scroll: "Scroll",
     status: "Currently building",
   },
 
-  threads: ["Software", "AI", "Vibecoding", "Creativity", "Music", "Sport"],
+  threads: ["Software", "AI", "Vibecoding", "Creativity", "Sport"],
 
   about: {
     title: "About",
     subtitle: "I learn by building.",
     paragraphs: [
-      "I study Software Design & Development, and almost everything I know came from building something that didn't work yet.",
-      "I use AI as a multiplier, not a shortcut — it gets me to the hard part sooner. Outside the editor I make music and I run. Same instinct, different output.",
+      "I'm a Software Engineering graduate, and almost everything I actually know came from building something that didn't work yet.",
+      "I work across web development end to end: React and Next.js on the front, APIs and a database behind them. When the problem is data or automation, Python.",
+      "I use AI as a multiplier, not a shortcut. It gets me to the hard part sooner; it doesn't get me out of it.",
     ],
     facts: [
-      { key: "Studying", value: "Software Design & Development" },
+      { key: "Education", value: "Software Engineering graduate" },
+      { key: "Focus", value: "Web frontend and backend" },
       { key: "Method", value: "Build → break → understand → repeat" },
-      { key: "Also", value: "Music, running and sports technology" },
     ],
   },
 
@@ -120,7 +120,7 @@ export const en: Dictionary = {
       { category: "web", note: "Interfaces that don't look like everyone else's" },
       { category: "sport", note: "Training data turned into something useful" },
       { category: "experiment", note: "Things built purely to find out" },
-      { category: "creative", note: "Where the code and the music overlap" },
+      { category: "creative", note: "Where code meets design" },
     ],
     sport: {
       label: "Sport × Technology",
@@ -174,38 +174,7 @@ export const en: Dictionary = {
       "AI workflows",
       "Experimentation",
     ],
-    creativeItems: [
-      "Music",
-      "Songwriting",
-      "Visual concepts",
-      "Content creation",
-    ],
-  },
-
-  music: {
-    title: "Music",
-    subtitle: "The other way of creating.",
-    bridge: {
-      lead: "Software is how I",
-      leadAccent: "build",
-      leadEnd: "things.",
-      tail: "Music is how I",
-      tailAccent: "say",
-      tailEnd: " them.",
-    },
-    paragraph:
-      "I write and produce emotional trap and emo rap. Same process as a project: a rough idea, a version that clearly isn't it yet, and as many iterations as it takes until it is.",
-    genresLabel: "What it involves",
-    genres: [
-      "Songwriting",
-      "Emotional trap",
-      "Emo rap",
-      "Production",
-      "Visual identity",
-      "Content",
-    ],
-    influencesLabel: "Influences",
-    listenLabel: "Listen",
+    creativeItems: ["Visual concepts", "Content creation"],
   },
 
   contact: {
@@ -213,22 +182,17 @@ export const en: Dictionary = {
     subtitle: "Let's talk.",
     headlineTop: "Have an idea?",
     headlineBottom: "Let's build something",
-    lead: "Internships, junior roles, a project that needs building, or something you want to make exist.",
+    lead: "Junior roles, a project that needs building, or something you want to make exist.",
     emptyLink: "[ add ]",
-    socialsLabel: "Social",
     labels: {
       email: "Email",
-      phone: "Phone",
+      whatsapp: "WhatsApp",
       github: "GitHub",
       linkedin: "LinkedIn",
-      instagram: "Instagram",
-      tiktok: "TikTok",
-      youtube: "YouTube",
-      soundcloud: "SoundCloud",
     },
     notes: {
       email: "Fastest route",
-      phone: "Direct call",
+      whatsapp: "Messages only, no calls",
       github: "The code",
       linkedin: "The professional side",
     },

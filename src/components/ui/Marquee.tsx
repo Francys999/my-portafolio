@@ -8,9 +8,9 @@ type MarqueeProps = {
 };
 
 /**
- * The six words that describe Francys, on one endless line.
+ * The words that describe Francys, on one endless line.
  *
- * The point isn't the motion — it's that software, AI, music and sport are
+ * The point isn't the motion — it's that software, AI, creativity and sport are
  * shown as items in a single list rather than as separate departments.
  */
 export function Marquee({ items, duration = 42, className }: MarqueeProps) {

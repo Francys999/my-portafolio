@@ -2,7 +2,7 @@
 
 Portfolio personal construido alrededor de una idea: **construyo cosas.**
 
-Software, IA, vibecoding, música y deporte presentados como una sola persona
+Software, IA, vibecoding y deporte presentados como una sola persona
 con varios resultados, no como departamentos separados.
 
 ```bash
@@ -42,25 +42,20 @@ enlace muerto:
 
 | Qué                            | Dónde                             |
 | ------------------------------ | --------------------------------- |
-| GitHub y LinkedIn              | `src/data/site.ts` → `contactLinks` |
-| Prefijo internacional del móvil | `src/data/site.ts` → `contactLinks` |
-| Apellido (metadatos SEO)       | `src/data/site.ts` → `site.legalName` |
 | Dominio de producción          | `src/data/site.ts` → `site.url`   |
-| Proyectos reales               | `src/data/projects.ts`            |
 
-Ya configurados: email, teléfono, Instagram, TikTok, YouTube y SoundCloud.
+Ya configurados: email, WhatsApp (solo mensajes, enlace `wa.me`), GitHub y
+LinkedIn en `src/data/site.ts` → `contactLinks`.
 
 ## Añadir un proyecto
 
 1. Abre `src/data/projects.ts`.
-2. Copia una de las dos entradas de plantilla.
-3. Pon `template: false`, dale un `slug` único y rellena los campos en `es` y `en`.
-4. Borra una entrada de `work.reserved` en los dos diccionarios para que la
-   rejilla de huecos siga cuadrada.
+2. Copia la entrada existente.
+3. Dale un `slug` único y rellena los campos en `es` y `en`.
+4. Si quieres, borra una entrada de `work.reserved` en los dos diccionarios.
 
 Aparece solo en el índice y genera su página en `/es/work/<slug>` y
-`/en/work/<slug>`. Borra las dos entradas `template: true` cuando tengas
-trabajo real.
+`/en/work/<slug>`.
 
 ## Logos de tecnologías
 
@@ -68,7 +63,7 @@ trabajo real.
 de simple-icons incrustados en el repo, así que el sitio no arrastra ninguna
 dependencia de iconos ni hace una petición de red por logo.
 
-Las marcas cuyo color oficial es negro (Next.js, Express, GitHub, TikTok) se
+Las marcas cuyo color oficial es negro (Next.js, Express, GitHub) se
 pintan en hueso, y Django y Flutter usan el tono claro de su propia paleta:
 un logo negro sobre una página negra no es un logo. `brandHex` conserva
 siempre el valor oficial.
@@ -100,7 +95,7 @@ src/
   app/[locale]/   rutas, metadatos, imagen OG (una por idioma)
   components/
     layout/       frame, navbar, footer, medidor de scroll
-    sections/     las seis secciones de la página
+    sections/     las secciones de la página
     system/       cursor, grano, motor de reveals
     ui/           Section, Reveal, Marquee, TechIcon, LocaleSwitch
   data/           contenido estructurado (sin texto traducible)
@@ -108,7 +103,7 @@ src/
   lib/            tipografías y utilidades
 ```
 
-Las seis secciones son: Sobre mí, Vibecoding, Proyectos, Tecnologías, Música y
+Las cinco secciones son: Sobre mí, Vibecoding, Proyectos, Tecnologías y
 Contacto. Deporte × Tecnología vive dentro de Proyectos: es hacia dónde va el
 trabajo, no un capítulo aparte.
 
